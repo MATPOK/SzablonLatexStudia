@@ -1,0 +1,179 @@
+\documentclass[12pt,oneside]{article}
+
+% Ładujemy Twój szablon
+\usepackage{szablon_pokrywka}
+
+% --- KONFIGURACJA DANYCH ---
+\author{Mateusz Pokrywka}
+\studentID{177143}
+\type{Sprawozdanie} % Np. Projekt Inżynierski, Sprawozdanie
+\course{Metody Numeryczne i Symulacja}
+\title{Demonstracja możliwości szablonu WEII}
+
+% Opcjonalnie: zmiana ścieżki do loga, jeśli nie jest w figures/
+% \setlogopath{logoweii.jpg}
+
+\begin{document}
+
+% 1. Strona tytułowa
+\maketitle
+
+% 2. Spis treści
+\tableofcontents
+\clearpage
+
+\section{Formatowanie tekstu i listy}
+
+To jest przykładowy rozdział pokazujący podstawowe formatowanie tekstu. Akapity są automatycznie wcięte na 1.25 cm, a interlinia wynosi 1.5, co jest zgodne z wymaganiami prac dyplomowych.
+
+\subsection{Punktowanie (itemize)}
+Poniżej przykład listy nienumerowanej z myślnikami (zgodnie z Twoim starym szablonem):
+\begin{itemize}
+    \item to jest pierwszy punkt listy,
+    \item to jest drugi punkt listy:
+    \begin{itemize}
+        \item zagnieżdżony poziom (również myślnik, ale mniejsze wcięcie),
+        \item kolejny podpunkt.
+    \end{itemize}
+    \item powrót do poziomu głównego.
+\end{itemize}
+
+\subsection{Wyliczanie (enumerate)}
+Lista numerowana wygląda następująco:
+\begin{enumerate}
+    \item Pierwszy element wyliczenia.
+    \item Drugi element wyliczenia.
+    \item Trzeci element.
+\end{enumerate}
+
+\section{Matematyka i Wzory}
+
+Szablon obsługuje zaawansowane wzory matematyczne. Poniżej przykłady wyciągnięte z Twoich komentarzy.
+
+\subsection{Równania i Macierze}
+Macierze z pogrubionymi symbolami (pakiet \texttt{bm}):
+
+\begin{equation}
+    \bm{R} = \left[ 
+    \begin{array}{cc}
+    R_{11} & R_{12} \\
+    R_{21} & R_{22} 
+    \end{array} 
+    \right], \quad
+    \bm{U} = \left[ 
+    \begin{array}{c}
+    U_{1} \\
+    U_{2} 
+    \end{array} 
+    \right]
+\end{equation}
+
+Przykładowe równanie sumacyjne z odwołaniem do etykiety (Wzór \ref{Eq:rownanie}):
+
+\begin{equation}
+    A(12) = \sum_{i=0}^{n} m_{s} N^{k_{p}}
+    \label{Eq:rownanie}
+\end{equation}
+gdzie: $m_s$ -- masa próbki, $N$ -- natężenie oświetlenia, $k_p$ -- wykładnik potęgi.
+
+\section{Elementy graficzne i tabele}
+
+\subsection{Tabele}
+Tabela sformatowana zgodnie z wymogami (podpis u góry, Tab. X.Y).
+
+\begin{table}[H]
+    \caption{Przykładowe parametry obwodu nieliniowego (z Twojego szablonu)}
+    \label{Tab:tabela1}
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        $U$ [V] & $I$ [mA] & $R$ [k$\Omega$] & $L$ [mH] & $R/R_{20}$ \\
+        \hline
+        13,6 & 7,29 & 3,94 & 100 & 1,25 \\
+        \hline
+        15,0 & 8,10 & 4,10 & 110 & 1,30 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Rysunki}
+Rysunki mają podpisy na dole (Rys. X.Y). Jeśli nie masz pliku, szablon wyświetli ramkę.
+
+\begin{figure}[H]
+    \centering
+    % Przykład użycia graphics:
+    % \includegraphics[width=10cm]{figures/wykres.png}
+    
+    % Zastępczy rysunek (gdy brak pliku):
+    \begin{tikzpicture}
+        \draw[fill=gray!10] (0,0) rectangle (10,5);
+        \node at (5,2.5) {Tu będzie Twój wykres z oscyloskopu};
+    \end{tikzpicture}
+    
+    \caption{Przykładowy przebieg napięcia (podpis na dole)}
+    \label{Fig:przyklad}
+\end{figure}
+
+\section{Kody źródłowe}
+
+Listingi są automatycznie kolorowane i numerowane. Ramka dookoła, czcionka Courier. Polskie znaki (ą, ę, ś) działają poprawnie.
+
+\begin{lstlisting}[language=Matlab, caption={Przykładowy kod Matlab}, label={Kod:Matlab}]
+% Inicjalizacja zmiennych
+i = 1;
+p = 3;
+
+% Pętla for
+for i = 1:10
+    if i > 3
+        i = i + p; % Komentarz: zwiększamy i
+    else 
+        i = i + 1;
+    end
+    disp(['Wartosc i: ', num2str(i)]);
+end
+\end{lstlisting}
+
+\section{Wykresy w LaTeX (PGFPlots)}
+
+Możesz generować wykresy bezpośrednio w LaTeX zamiast wklejać zdjęcia z Excela. Są one wektorowe i bardzo ostre.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.9\textwidth,
+            height=7cm,
+            xlabel={Czas $t$ [s]},
+            ylabel={Napięcie $U$ [V]},
+            title={Wykres wygenerowany w LaTeX},
+            grid=major,
+            legend pos=south east
+        ]
+            % Seria 1
+            \addplot[color=blue, mark=*] coordinates {
+                (0,0) (1,2) (2,3) (3,3.5) (4,3.8)
+            };
+            \addlegendentry{Pomiary}
+            
+            % Seria 2
+            \addplot[color=red, style=dashed] coordinates {
+                (0,0) (4,4)
+            };
+            \addlegendentry{Teoria}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Porównanie wyników pomiarowych z teoretycznymi}
+\end{figure}
+
+\section*{Podsumowanie}
+To jest zakończenie dokumentu. Wszystkie elementy zostały sformatowane przy użyciu pakietu \texttt{szablon\_pokrywka.sty}.
+
+% Bibliografia ręczna (zgodnie ze starym wzorem)
+\begin{thebibliography}{9}
+    \bibitem{str} http://weii.portal.prz.edu.pl/. Dostęp 01.02.2024.
+    \bibitem{Ksiazka} Kowalski J.: \textit{Podstawy elektroniki}, WNT, Warszawa 2020.
+    \bibitem{Datasheet} Dokumentacja techniczna czujnika S200, Lumel, 2001.
+\end{thebibliography}
+
+\end{document}
